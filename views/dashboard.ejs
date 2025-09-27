@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>Dashboard - Quantumbay Admin</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
   <nav class="navbar navbar-dark bg-dark">
     <div class="container-fluid">
@@ -14,17 +16,29 @@
       </div>
     </div>
   </nav>
-  
+
   <div class="container-fluid mt-4">
     <div class="row">
       <div class="col-md-2">
         <div class="list-group">
-          <a href="/dashboard" class="list-group-item active">Dashboard</a>
-          <a href="/services" class="list-group-item">Services</a>
-          <a href="/customers" class="list-group-item">Customers</a>
-          <a href="/orders" class="list-group-item">Orders</a>
+          <a href="/dashboard"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+          <a href="/services"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'services' ? 'active' : '' %>">Services</a>
+          <a href="/customers"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'customers' ? 'active' : '' %>">Customers</a>
+          <a href="/orders"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'orders' ? 'active' : '' %>">Orders</a>
+          <a href="/admins"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'admins' ? 'active' : '' %>">Admin
+            Users</a>
+          <a href="/reports"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'reports' ? 'active' : '' %>">Reports</a>
+          <a href="/settings"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'settings' ? 'active' : '' %>">Settings</a>
         </div>
       </div>
+
       <div class="col-md-10">
         <h2>Dashboard</h2>
         <div class="row">
@@ -32,7 +46,9 @@
             <div class="card bg-primary text-white">
               <div class="card-body">
                 <h5>Total Services</h5>
-                <h3><%= stats.totalServices || 0 %></h3>
+                <h3>
+                  <%= stats.totalServices || 0 %>
+                </h3>
               </div>
             </div>
           </div>
@@ -40,7 +56,9 @@
             <div class="card bg-success text-white">
               <div class="card-body">
                 <h5>Total Customers</h5>
-                <h3><%= stats.totalCustomers || 0 %></h3>
+                <h3>
+                  <%= stats.totalCustomers || 0 %>
+                </h3>
               </div>
             </div>
           </div>
@@ -48,7 +66,9 @@
             <div class="card bg-info text-white">
               <div class="card-body">
                 <h5>Active Services</h5>
-                <h3><%= stats.activeServices || 0 %></h3>
+                <h3>
+                  <%= stats.activeServices || 0 %>
+                </h3>
               </div>
             </div>
           </div>
@@ -56,7 +76,8 @@
             <div class="card bg-warning text-white">
               <div class="card-body">
                 <h5>Revenue</h5>
-                <h3>$<%= stats.revenue || 0 %></h3>
+                <h3>$<%= stats.revenue || 0 %>
+                </h3>
               </div>
             </div>
           </div>
@@ -65,4 +86,5 @@
     </div>
   </div>
 </body>
+
 </html>

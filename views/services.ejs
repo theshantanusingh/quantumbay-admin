@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>Services - Quantumbay Admin</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
   <nav class="navbar navbar-dark bg-dark">
     <div class="container-fluid">
@@ -14,60 +16,81 @@
       </div>
     </div>
   </nav>
-  
+
   <div class="container-fluid mt-4">
     <div class="row">
       <div class="col-md-2">
         <div class="list-group">
-          <a href="/dashboard" class="list-group-item">Dashboard</a>
-          <a href="/services" class="list-group-item active">Services</a>
-          <a href="/customers" class="list-group-item">Customers</a>
-          <a href="/orders" class="list-group-item">Orders</a>
+          <a href="/dashboard"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+          <a href="/services"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'services' ? 'active' : '' %>">Services</a>
+          <a href="/customers"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'customers' ? 'active' : '' %>">Customers</a>
+          <a href="/orders"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'orders' ? 'active' : '' %>">Orders</a>
+          <a href="/admins"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'admins' ? 'active' : '' %>">Admin
+            Users</a>
+          <a href="/reports"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'reports' ? 'active' : '' %>">Reports</a>
+          <a href="/settings"
+            class="list-group-item <%= typeof active !== 'undefined' && active === 'settings' ? 'active' : '' %>">Settings</a>
         </div>
       </div>
+
       <div class="col-md-10">
         <h2>Services Management</h2>
-        
+
         <!-- Add Service Form -->
         <div class="card mb-4">
           <div class="card-header">
-            <h5><%= editService ? 'Edit' : 'Add New' %> Service</h5>
+            <h5>
+              <%= editService ? 'Edit' : 'Add New' %> Service
+            </h5>
           </div>
           <div class="card-body">
-            <form method="POST" action="<%= editService ? `/services/update/${editService._id}?_method=PUT` : '/services/add' %>">
+            <form method="POST"
+              action="<%= editService ? `/services/update/${editService._id}?_method=PUT` : '/services/add' %>">
               <div class="row">
                 <div class="col-md-6">
                   <div class="mb-3">
                     <label>Service Name</label>
-                    <input type="text" name="name" class="form-control" value="<%= editService ? editService.name : '' %>" required>
+                    <input type="text" name="name" class="form-control"
+                      value="<%= editService ? editService.name : '' %>" required>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="mb-3">
                     <label>Type</label>
                     <select name="type" class="form-control" required>
-                      <option value="domain" <%= editService && editService.type === 'domain' ? 'selected' : '' %>>Domain</option>
-                      <option value="vps" <%= editService && editService.type === 'vps' ? 'selected' : '' %>>VPS</option>
-                      <option value="cloud" <%= editService && editService.type === 'cloud' ? 'selected' : '' %>>Cloud</option>
+                      <option value="domain" <%=editService && editService.type==='domain' ? 'selected' : '' %>>Domain
+                      </option>
+                      <option value="vps" <%=editService && editService.type==='vps' ? 'selected' : '' %>>VPS</option>
+                      <option value="cloud" <%=editService && editService.type==='cloud' ? 'selected' : '' %>>Cloud
+                      </option>
                     </select>
                   </div>
                 </div>
               </div>
               <div class="mb-3">
                 <label>Description</label>
-                <textarea name="description" class="form-control"><%= editService ? editService.description : '' %></textarea>
+                <textarea name="description"
+                  class="form-control"><%= editService ? editService.description : '' %></textarea>
               </div>
               <div class="row">
                 <div class="col-md-6">
                   <div class="mb-3">
                     <label>Monthly Price ($)</label>
-                    <input type="number" name="monthlyPrice" class="form-control" value="<%= editService ? editService.pricing.monthly : '' %>">
+                    <input type="number" name="monthlyPrice" class="form-control"
+                      value="<%= editService ? editService.pricing.monthly : '' %>">
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="mb-3">
                     <label>Yearly Price ($)</label>
-                    <input type="number" name="yearlyPrice" class="form-control" value="<%= editService ? editService.pricing.yearly : '' %>">
+                    <input type="number" name="yearlyPrice" class="form-control"
+                      value="<%= editService ? editService.pricing.yearly : '' %>">
                   </div>
                 </div>
               </div>
@@ -76,18 +99,18 @@
               </button>
               <% if (editService) { %>
                 <a href="/services" class="btn btn-secondary">Cancel</a>
-              <% } %>
+                <% } %>
             </form>
           </div>
         </div>
-        
+
         <!-- Services List -->
         <div class="card">
           <div class="card-header">
             <h5>All Services</h5>
           </div>
           <div class="card-body">
-            <% if (services.length > 0) { %>
+            <% if (services.length> 0) { %>
               <table class="table">
                 <thead>
                   <tr>
@@ -100,12 +123,18 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <% services.forEach(service => { %>
+                  <% services.forEach(service=> { %>
                     <tr>
-                      <td><%= service.name %></td>
-                      <td><span class="badge bg-secondary"><%= service.type %></span></td>
-                      <td>$<%= service.pricing.monthly || 'N/A' %></td>
-                      <td>$<%= service.pricing.yearly || 'N/A' %></td>
+                      <td>
+                        <%= service.name %>
+                      </td>
+                      <td><span class="badge bg-secondary">
+                          <%= service.type %>
+                        </span></td>
+                      <td>$<%= service.pricing.monthly || 'N/A' %>
+                      </td>
+                      <td>$<%= service.pricing.yearly || 'N/A' %>
+                      </td>
                       <td>
                         <span class="badge bg-<%= service.isActive ? 'success' : 'danger' %>">
                           <%= service.isActive ? 'Active' : 'Inactive' %>
@@ -113,21 +142,24 @@
                       </td>
                       <td>
                         <a href="/services/edit/<%= service._id %>" class="btn btn-sm btn-warning">Edit</a>
-                        <form method="POST" action="/services/delete/<%= service._id %>?_method=DELETE" style="display:inline;">
-                          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this service?')">Delete</button>
+                        <form method="POST" action="/services/delete/<%= service._id %>?_method=DELETE"
+                          style="display:inline;">
+                          <button type="submit" class="btn btn-sm btn-danger"
+                            onclick="return confirm('Delete this service?')">Delete</button>
                         </form>
                       </td>
                     </tr>
-                  <% }) %>
+                    <% }) %>
                 </tbody>
               </table>
-            <% } else { %>
-              <p>No services added yet.</p>
-            <% } %>
+              <% } else { %>
+                <p>No services added yet.</p>
+                <% } %>
           </div>
         </div>
       </div>
     </div>
   </div>
 </body>
+
 </html>
