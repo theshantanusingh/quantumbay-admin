@@ -32,8 +32,9 @@ app.use('/', require('./routes/admin'));
 app.use('/services', require('./routes/services'));
 app.use('/customers', require('./routes/customers'));
 app.use('/orders', require('./routes/orders'));
-app.use('/admins', require('./routes/admins'));     // NEW
-app.use('/reports', require('./routes/reports'));   // NEW
+app.use('/admins', require('./routes/admins'));
+app.use('/reports', require('./routes/reports'));
+app.use('/settings', require('./routes/settings'));  // NEW
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
