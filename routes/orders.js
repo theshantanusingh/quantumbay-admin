@@ -4,7 +4,7 @@ const Customer = require('../models/Customer');
 const Service = require('../models/Service');
 const router = express.Router();
 
-// Auth Middleware
+// Auth middleware for orders
 const requireAuth = (req, res, next) => {
   if (req.session.admin) {
     next();
@@ -13,8 +13,17 @@ const requireAuth = (req, res, next) => {
   }
 };
 
+// Role check for orders
+const requireOrderRole = (req, res, next) => {
+  if (req.session.admin && (req.session.admin.role === 'super_admin' || req.session.admin.role === 'service_manager')) {
+    next();
+  } else {
+    res.redirect('/dashboard');
+  }
+};
+
 // Orders List
-router.get('/', requireAuth, async (req, res) => {
+router.get('/', requireAuth, requireOrderRole, async (req, res) => {
   try {
     const orders = await Order.find()
       .populate('customer', 'name email')
@@ -36,7 +45,7 @@ router.get('/', requireAuth, async (req, res) => {
 });
 
 // Add Order
-router.post('/add', requireAuth, async (req, res) => {
+router.post('/add', requireAuth, requireOrderRole, async (req, res) => {
   try {
     const { customer, service, billingCycle, amount, notes } = req.body;
     
@@ -65,7 +74,7 @@ router.post('/add', requireAuth, async (req, res) => {
 });
 
 // Update Order Status
-router.put('/update/:id', requireAuth, async (req, res) => {
+router.put('/update/:id', requireAuth, requireOrderRole, async (req, res) => {
   try {
     const { status } = req.body;
     await Order.findByIdAndUpdate(req.params.id, { status });

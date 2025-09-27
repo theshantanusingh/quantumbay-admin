@@ -2,7 +2,7 @@ const express = require('express');
 const Service = require('../models/Service');
 const router = express.Router();
 
-// Auth Middleware
+// Auth middleware for services
 const requireAuth = (req, res, next) => {
   if (req.session.admin) {
     next();
@@ -11,12 +11,21 @@ const requireAuth = (req, res, next) => {
   }
 };
 
+// Role check for services
+const requireServiceRole = (req, res, next) => {
+  if (req.session.admin && (req.session.admin.role === 'super_admin' || req.session.admin.role === 'service_manager')) {
+    next();
+  } else {
+    res.redirect('/dashboard');
+  }
+};
+
 // Services List
-router.get('/', requireAuth, async (req, res) => {
+router.get('/', requireAuth, requireServiceRole, async (req, res) => {
   try {
     const services = await Service.find().sort({ createdAt: -1 });
-    res.render('services', { 
-      admin: req.session.admin, 
+    res.render('services', {
+      admin: req.session.admin,
       services,
       editService: null
     });
@@ -26,10 +35,10 @@ router.get('/', requireAuth, async (req, res) => {
 });
 
 // Add Service
-router.post('/add', requireAuth, async (req, res) => {
+router.post('/add', requireAuth, requireServiceRole, async (req, res) => {
   try {
     const { name, type, description, monthlyPrice, yearlyPrice, cpu, ram, storage, tld } = req.body;
-    
+
     await Service.create({
       name,
       type,
@@ -45,7 +54,7 @@ router.post('/add', requireAuth, async (req, res) => {
         tld: tld || null
       }
     });
-    
+
     res.redirect('/services');
   } catch (error) {
     res.redirect('/services');
@@ -53,14 +62,14 @@ router.post('/add', requireAuth, async (req, res) => {
 });
 
 // Edit Service
-router.get('/edit/:id', requireAuth, async (req, res) => {
+router.get('/edit/:id', requireAuth, requireServiceRole, async (req, res) => {
   try {
     const services = await Service.find().sort({ createdAt: -1 });
     const editService = await Service.findById(req.params.id);
-    res.render('services', { 
-      admin: req.session.admin, 
+    res.render('services', {
+      admin: req.session.admin,
       services,
-      editService 
+      editService
     });
   } catch (error) {
     res.redirect('/services');
@@ -68,10 +77,10 @@ router.get('/edit/:id', requireAuth, async (req, res) => {
 });
 
 // Update Service
-router.put('/update/:id', requireAuth, async (req, res) => {
+router.put('/update/:id', requireAuth, requireServiceRole, async (req, res) => {
   try {
     const { name, type, description, monthlyPrice, yearlyPrice, cpu, ram, storage, tld } = req.body;
-    
+
     await Service.findByIdAndUpdate(req.params.id, {
       name,
       type,
@@ -87,7 +96,7 @@ router.put('/update/:id', requireAuth, async (req, res) => {
         tld: tld || null
       }
     });
-    
+
     res.redirect('/services');
   } catch (error) {
     res.redirect('/services');
@@ -95,7 +104,7 @@ router.put('/update/:id', requireAuth, async (req, res) => {
 });
 
 // Delete Service
-router.delete('/delete/:id', requireAuth, async (req, res) => {
+router.delete('/delete/:id', requireAuth, requireServiceRole, async (req, res) => {
   try {
     await Service.findByIdAndDelete(req.params.id);
     res.redirect('/services');

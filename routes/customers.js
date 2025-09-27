@@ -2,7 +2,7 @@ const express = require('express');
 const Customer = require('../models/Customer');
 const router = express.Router();
 
-// Auth Middleware
+// Auth middleware for customers
 const requireAuth = (req, res, next) => {
   if (req.session.admin) {
     next();
@@ -11,8 +11,17 @@ const requireAuth = (req, res, next) => {
   }
 };
 
+// Role check for customers
+const requireCustomerRole = (req, res, next) => {
+  if (req.session.admin && (req.session.admin.role === 'super_admin' || req.session.admin.role === 'service_manager')) {
+    next();
+  } else {
+    res.redirect('/dashboard');
+  }
+};
+
 // Customers List
-router.get('/', requireAuth, async (req, res) => {
+router.get('/', requireAuth, requireCustomerRole, async (req, res) => {
   try {
     const customers = await Customer.find().sort({ createdAt: -1 });
     res.render('customers', { 
@@ -26,7 +35,7 @@ router.get('/', requireAuth, async (req, res) => {
 });
 
 // Add Customer
-router.post('/add', requireAuth, async (req, res) => {
+router.post('/add', requireAuth, requireCustomerRole, async (req, res) => {
   try {
     const { name, email, phone } = req.body;
     await Customer.create({ name, email, phone });
@@ -37,7 +46,7 @@ router.post('/add', requireAuth, async (req, res) => {
 });
 
 // Edit Customer
-router.get('/edit/:id', requireAuth, async (req, res) => {
+router.get('/edit/:id', requireAuth, requireCustomerRole, async (req, res) => {
   try {
     const customers = await Customer.find().sort({ createdAt: -1 });
     const editCustomer = await Customer.findById(req.params.id);
@@ -52,7 +61,7 @@ router.get('/edit/:id', requireAuth, async (req, res) => {
 });
 
 // Update Customer
-router.put('/update/:id', requireAuth, async (req, res) => {
+router.put('/update/:id', requireAuth, requireCustomerRole, async (req, res) => {
   try {
     const { name, email, phone, status } = req.body;
     await Customer.findByIdAndUpdate(req.params.id, { name, email, phone, status });
@@ -63,7 +72,7 @@ router.put('/update/:id', requireAuth, async (req, res) => {
 });
 
 // Delete Customer
-router.delete('/delete/:id', requireAuth, async (req, res) => {
+router.delete('/delete/:id', requireAuth, requireCustomerRole, async (req, res) => {
   try {
     await Customer.findByIdAndDelete(req.params.id);
     res.redirect('/customers');

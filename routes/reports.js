@@ -4,7 +4,7 @@ const Customer = require('../models/Customer');
 const Service = require('../models/Service');
 const router = express.Router();
 
-// Auth Middleware
+// Auth middleware for reports
 const requireAuth = (req, res, next) => {
   if (req.session.admin) {
     next();
@@ -13,8 +13,17 @@ const requireAuth = (req, res, next) => {
   }
 };
 
+// Role check for reports
+const requireReportRole = (req, res, next) => {
+  if (req.session.admin && (req.session.admin.role === 'super_admin' || req.session.admin.role === 'financial_admin')) {
+    next();
+  } else {
+    res.redirect('/dashboard');
+  }
+};
+
 // Reports Dashboard
-router.get('/', requireAuth, async (req, res) => {
+router.get('/', requireAuth, requireReportRole, async (req, res) => {
   try {
     // Get current month data
     const now = new Date();
