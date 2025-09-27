@@ -1,36 +1,394 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="light">
 <head>
-  <title>Quantumbay Admin - Login</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantumbay Admin</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    * { 
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-blue: #2563eb;
+      --primary-blue-dark: #1d4ed8;
+      --text-dark: #111827;
+      --text-light: #6b7280;
+      --bg-white: #ffffff;
+      --bg-gray: #f8fafc;
+      --border-gray: #e5e7eb;
+      --success-green: #059669;
+      --danger-red: #dc2626;
+    }
+
+    [data-theme="dark"] {
+      --text-dark: #f9fafb;
+      --text-light: #d1d5db;
+      --bg-white: #111827;
+      --bg-gray: #1f2937;
+      --border-gray: #374151;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .login-container {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* LEFT SIDE - LOGIN FORM */
+    .login-form-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      background: var(--bg-white);
+      position: relative;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .logo-section {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    .error-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      font-size: 0.875rem;
+    }
+
+    [data-theme="dark"] .error-alert {
+      background: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.3);
+      color: #fca5a5;
+    }
+
+    /* FORM STYLING */
+    .input-group {
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1.25rem 0 0.75rem 0;
+      border: none;
+      border-bottom: 2px solid var(--border-gray);
+      background: transparent;
+      color: var(--text-dark);
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+      border-radius: 0px;
+    }
+
+    .form-input:focus {
+      border-bottom-color: var(--primary-blue);
+    }
+
+    .form-label {
+      position: absolute;
+      left: 0;
+      top: 1.25rem;
+      color: var(--text-light);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .form-input:focus + .form-label,
+    .form-input:not(:placeholder-shown) + .form-label {
+      top: 0;
+      font-size: 0.75rem;
+      color: var(--primary-blue);
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--primary-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+    }
+
+    .demo-info {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-gray);
+      font-weight: 100;
+    }
+
+    .demo-text {
+      color: var(--text-light);
+      font-size: 0.875rem;
+    }
+
+    /* RIGHT SIDE - BRAND */
+    .brand-side {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #3730a3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .brand-side {
+      background: linear-gradient(135deg, #1e40af 0%, #312e81 100%);
+    }
+
+    .brand-content {
+      text-align: center;
+      color: #ffffff;
+      z-index: 2;
+      position: relative;
+    }
+
+    .brand-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-description {
+      font-size: 1.25rem;
+      opacity: 0.95;
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* DECORATIVE ELEMENTS */
+    .floating-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float-animation 8s ease-in-out infinite;
+    }
+
+    .circle-1 {
+      width: 100px;
+      height: 100px;
+      top: 15%;
+      right: 15%;
+      animation-delay: 0s;
+    }
+
+    .circle-2 {
+      width: 150px;
+      height: 150px;
+      bottom: 20%;
+      left: 10%;
+      animation-delay: 3s;
+    }
+
+    .circle-3 {
+      width: 80px;
+      height: 80px;
+      top: 60%;
+      right: 30%;
+      animation-delay: 6s;
+    }
+
+    @keyframes float-animation {
+      0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1); 
+        opacity: 0.7;
+      }
+      50% { 
+        transform: translateY(-30px) rotate(180deg) scale(1.1); 
+        opacity: 0.9;
+      }
+    }
+
+    /* THEME TOGGLE */
+    .theme-toggle {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+      padding: 0.75rem;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.1);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .login-container {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-side {
+        min-height: 40vh;
+        order: -1;
+      }
+
+      .login-form-side {
+        padding: 2rem;
+      }
+
+      .brand-title {
+        font-size: 2.5rem;
+      }
+
+      .brand-description {
+        font-size: 1rem;
+      }
+
+      .logo {
+        font-size: 2rem;
+      }
+    }
+  </style>
 </head>
-<body class="bg-light">
-  <div class="container mt-5">
-    <div class="row justify-content-center">
-      <div class="col-md-4">
-        <div class="card">
-          <div class="card-header">
-            <h4>Quantumbay Admin Login</h4>
+<body>
+  <div class="login-container">
+    <!-- Left Side: Login Form -->
+    <div class="login-form-side">
+      <div class="form-wrapper">
+        <div class="logo-section">
+          <h1 class="logo">Quantumbay</h1>
+          <p class="tagline">Admin Control Center</p>
+        </div>
+
+        <% if (error) { %>
+          <div class="error-alert">
+            <%= error %>
           </div>
-          <div class="card-body">
-            <% if (error) { %>
-              <div class="alert alert-danger"><%= error %></div>
-            <% } %>
-            <form method="POST" action="/login">
-              <div class="mb-3">
-                <label>Email</label>
-                <input type="email" name="email" class="form-control" required>
-              </div>
-              <div class="mb-3">
-                <label>Password</label>
-                <input type="password" name="password" class="form-control" required>
-              </div>
-              <button type="submit" class="btn btn-primary w-100">Login</button>
-            </form>
+        <% } %>
+
+        <form method="POST" action="/login">
+          <div class="input-group">
+            <input
+              type="email"
+              name="email"
+              class="form-input"
+              required
+              placeholder=" "
+            >
+            <label class="form-label">Email Address</label>
           </div>
+
+          <div class="input-group">
+            <input
+              type="password"
+              name="password"
+              class="form-input"
+              required
+              placeholder=" "
+            >
+            <label class="form-label">Password</label>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <div class="demo-info">
+          <p class="demo-text">
+            After running <code>pnpm run seed</code>, use these credentials:<br>
+            <strong>superadmin@quantumbay.com</strong> • <strong>admin123</strong><br>
+            <strong>services@quantumbay.com</strong> • <strong>admin123</strong><br>
+            <strong>finance@quantumbay.com</strong> • <strong>admin123</strong>
+          </p>
         </div>
       </div>
     </div>
+
+    <!-- Right Side: Branding -->
+    <div class="brand-side">
+      <div class="floating-circle circle-1"></div>
+      <div class="floating-circle circle-2"></div>
+      <div class="floating-circle circle-3"></div>
+
+      <button class="theme-toggle" id="theme-toggle">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+      </button>
+
+      <div class="brand-content">
+        <h2 class="brand-title">Welcome Back</h2>
+        <p class="brand-description">
+          Manage your hosting empire with powerful tools, analytics, and complete control over your services.
+        </p>
+      </div>
+    </div>
   </div>
+
+  <script>
+    // Theme Toggle Functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  </script>
 </body>
 </html>

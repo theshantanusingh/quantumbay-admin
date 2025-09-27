@@ -1,185 +1,648 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en" data-theme="light">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Orders - Quantumbay Admin</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Variables */
+    :root {
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --border-color: #e5e7eb;
+      --accent-color: #2563eb;
+      --danger-color: #dc2626;
+      --success-color: #059669;
+      --warning-color: #f59e0b;
+      --radius: 6px;
+    }
 
+    [data-theme="dark"] {
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --bg-primary: #111827;
+      --bg-secondary: #1f2937;
+      --border-color: #374151;
+      --accent-color: #3b82f6;
+      --danger-color: #ef4444;
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+    }
+
+    /* MODERN PREMIUM NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] .navbar {
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(55, 65, 81, 0.7);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    /* BRAND SECTION */
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-brand:hover {
+      transform: translateY(-1px);
+      color: var(--accent-color);
+    }
+
+    /* NAVIGATION MENU */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-secondary);
+      border-radius: 50px;
+      padding: 0.375rem;
+      box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+
+    [data-theme="dark"] .nav-menu {
+      background: rgba(31, 41, 55, 0.8);
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.875rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(59, 130, 246, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      color: white;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* USER SECTION */
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent-color);
+      border-color: var(--accent-color);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    }
+
+    .nav-user-info {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-user-info strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 50px;
+      color: #ef4444;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #ef4444;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0 1rem;
+        height: 60px;
+      }
+      
+      .nav-menu {
+        display: none;
+      }
+      
+      .nav-user-info {
+        display: none;
+      }
+      
+      .nav-brand {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      padding: 2.5rem 0;
+      min-height: calc(100vh - 100px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header {
+      margin-bottom: 3rem;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* SECTIONS */
+    .section {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+    }
+
+    .section-title {
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    /* FORMS */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--bg-secondary);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    /* TABLE */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 1.5rem;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-primary);
+    }
+
+    .table th,
+    .table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.875rem;
+    }
+
+    .table th {
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .table tbody tr:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* ORDER ID STYLING */
+    .order-id {
+      font-family: 'Courier New', monospace;
+      background: var(--bg-secondary);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* STATUS BADGES */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      letter-spacing: 0.025em;
+    }
+
+    .billing-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent-color);
+    }
+
+    .service-type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      margin-left: 0.5rem;
+    }
+
+    .inline-status-select {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .main-content {
+        padding: 1.5rem 0;
+      }
+
+      .section {
+        padding: 1.5rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .table th,
+      .table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8125rem;
+      }
+    }
+  </style>
+</head>
 <body>
-  <nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-      <span class="navbar-brand">Quantumbay Admin</span>
-      <div>
-        <span class="text-white">Welcome, <%= admin.username %></span>
-        <a href="/logout" class="btn btn-outline-light btn-sm ms-2">Logout</a>
+  <!-- MODERN PREMIUM NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/dashboard" class="nav-brand">Quantumbay</a>
+
+      <ul class="nav-menu">
+        <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+        <li><a href="/services" class="nav-link">Services</a></li>
+        <li><a href="/customers" class="nav-link">Customers</a></li>
+        <li><a href="/orders" class="nav-link active">Orders</a></li>
+        <li><a href="/admins" class="nav-link">Admins</a></li>
+        <li><a href="/reports" class="nav-link">Reports</a></li>
+        <li><a href="/settings" class="nav-link">Settings</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <button id="theme-toggle" class="theme-toggle">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 716.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+          </svg>
+        </button>
+        <span class="nav-user-info">Hi, <strong><%= admin.username %></strong></span>
+        <a href="/logout" class="logout-btn">Logout</a>
       </div>
     </div>
   </nav>
 
-  <div class="container-fluid mt-4">
-    <div class="row">
-      <div class="col-md-2">
-        <div class="list-group">
-          <a href="/dashboard"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
-          <a href="/services"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'services' ? 'active' : '' %>">Services</a>
-          <a href="/customers"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'customers' ? 'active' : '' %>">Customers</a>
-          <a href="/orders"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'orders' ? 'active' : '' %>">Orders</a>
-          <a href="/admins"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'admins' ? 'active' : '' %>">Admin
-            Users</a>
-          <a href="/reports"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'reports' ? 'active' : '' %>">Reports</a>
-          <a href="/settings"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'settings' ? 'active' : '' %>">Settings</a>
-        </div>
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="container">
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <h1 class="page-title">Order Management</h1>
+        <p class="page-subtitle">Manage customer subscriptions and billing cycles</p>
       </div>
 
-      <div class="col-md-10">
-        <h2>Order Management</h2>
+      <!-- CREATE ORDER FORM -->
+      <div class="section">
+        <h2 class="section-title">Create New Order</h2>
+        
+        <form method="POST" action="/orders/add">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Customer</label>
+              <select name="customer" class="form-select" required>
+                <option value="">Select Customer</option>
+                <% customers.forEach(customer => { %>
+                  <option value="<%= customer._id %>">
+                    <%= customer.name %> (<%= customer.email %>)
+                  </option>
+                <% }) %>
+              </select>
+            </div>
 
-        <!-- Add Order Form -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h5>Create New Order</h5>
-          </div>
-          <div class="card-body">
-            <form method="POST" action="/orders/add">
-              <div class="row">
-                <div class="col-md-3">
-                  <div class="mb-3">
-                    <label>Customer</label>
-                    <select name="customer" class="form-control" required>
-                      <option value="">Select Customer</option>
-                      <% customers.forEach(customer=> { %>
-                        <option value="<%= customer._id %>">
-                          <%= customer.name %> (<%= customer.email %>)
-                        </option>
-                        <% }) %>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="mb-3">
-                    <label>Service</label>
-                    <select name="service" class="form-control" required>
-                      <option value="">Select Service</option>
-                      <% services.forEach(service=> { %>
-                        <option value="<%= service._id %>">
-                          <%= service.name %> (<%= service.type %>)
-                        </option>
-                        <% }) %>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-md-2">
-                  <div class="mb-3">
-                    <label>Billing Cycle</label>
-                    <select name="billingCycle" class="form-control" required>
-                      <option value="monthly">Monthly</option>
-                      <option value="yearly">Yearly</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-md-2">
-                  <div class="mb-3">
-                    <label>Amount ($)</label>
-                    <input type="number" name="amount" class="form-control" step="0.01" required>
-                  </div>
-                </div>
-                <div class="col-md-2">
-                  <div class="mb-3">
-                    <label>&nbsp;</label>
-                    <button type="submit" class="btn btn-primary d-block">Create Order</button>
-                  </div>
-                </div>
-              </div>
-              <div class="mb-3">
-                <label>Notes</label>
-                <textarea name="notes" class="form-control" rows="2"></textarea>
-              </div>
-            </form>
-          </div>
-        </div>
+            <div class="form-group">
+              <label class="form-label">Service</label>
+              <select name="service" class="form-select" required>
+                <option value="">Select Service</option>
+                <% services.forEach(service => { %>
+                  <option value="<%= service._id %>">
+                    <%= service.name %> (<%= service.type %>)
+                  </option>
+                <% }) %>
+              </select>
+            </div>
 
-        <!-- Orders List -->
-        <div class="card">
-          <div class="card-header">
-            <h5>All Orders</h5>
+            <div class="form-group">
+              <label class="form-label">Billing Cycle</label>
+              <select name="billingCycle" class="form-select" required>
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Amount ($)</label>
+              <input 
+                type="number" 
+                name="amount" 
+                class="form-input" 
+                step="0.01" 
+                required
+                placeholder="0.00"
+              >
+            </div>
           </div>
-          <div class="card-body">
-            <% if (orders.length> 0) { %>
-              <table class="table">
-                <thead>
+
+          <div class="form-group">
+            <label class="form-label">Notes (Optional)</label>
+            <textarea 
+              name="notes" 
+              class="form-textarea"
+              placeholder="Add any additional notes about this order..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Create Order
+          </button>
+        </form>
+      </div>
+
+      <!-- ORDERS LIST -->
+      <div class="section">
+        <h2 class="section-title">All Orders</h2>
+        
+        <% if (orders && orders.length > 0) { %>
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Service</th>
+                  <th>Billing</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Next Billing</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% orders.forEach(order => { %>
                   <tr>
-                    <th>Order ID</th>
-                    <th>Customer</th>
-                    <th>Service</th>
-                    <th>Billing</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                    <th>Next Billing</th>
-                    <th>Actions</th>
+                    <td>
+                      <span class="order-id">#<%= order._id.toString().slice(-6) %></span>
+                    </td>
+                    <td>
+                      <strong><%= order.customer.name %></strong><br>
+                      <span style="color: var(--text-muted); font-size: 0.8125rem;">
+                        <%= order.customer.email %>
+                      </span>
+                    </td>
+                    <td>
+                      <strong><%= order.service.name %></strong>
+                      <span class="service-type-badge"><%= order.service.type %></span>
+                    </td>
+                    <td>
+                      <span class="billing-badge"><%= order.billingCycle %></span>
+                    </td>
+                    <td>
+                      <strong>$<%= order.amount %></strong>
+                    </td>
+                    <td>
+                      <form method="POST" action="/orders/update/<%= order._id %>?_method=PUT" style="display: inline;">
+                        <select 
+                          name="status" 
+                          class="inline-status-select" 
+                          onchange="this.form.submit()"
+                        >
+                          <option value="pending" <%= order.status === 'pending' ? 'selected' : '' %>>Pending</option>
+                          <option value="active" <%= order.status === 'active' ? 'selected' : '' %>>Active</option>
+                          <option value="suspended" <%= order.status === 'suspended' ? 'selected' : '' %>>Suspended</option>
+                          <option value="cancelled" <%= order.status === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+                        </select>
+                      </form>
+                    </td>
+                    <td>
+                      <%= order.nextBilling ? new Date(order.nextBilling).toLocaleDateString() : 'N/A' %>
+                    </td>
+                    <td>
+                      <%= new Date(order.createdAt).toLocaleDateString() %>
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  <% orders.forEach(order=> { %>
-                    <tr>
-                      <td>#<%= order._id.toString().slice(-6) %>
-                      </td>
-                      <td>
-                        <%= order.customer.name %><br><small>
-                            <%= order.customer.email %>
-                          </small>
-                      </td>
-                      <td>
-                        <%= order.service.name %>
-                          <span class="badge bg-secondary">
-                            <%= order.service.type %>
-                          </span>
-                      </td>
-                      <td><span class="badge bg-info">
-                          <%= order.billingCycle %>
-                        </span></td>
-                      <td>$<%= order.amount %>
-                      </td>
-                      <td>
-                        <form method="POST" action="/orders/update/<%= order._id %>?_method=PUT"
-                          style="display:inline;">
-                          <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
-                            <option value="pending" <%=order.status==='pending' ? 'selected' : '' %>>Pending</option>
-                            <option value="active" <%=order.status==='active' ? 'selected' : '' %>>Active</option>
-                            <option value="suspended" <%=order.status==='suspended' ? 'selected' : '' %>>Suspended
-                            </option>
-                            <option value="cancelled" <%=order.status==='cancelled' ? 'selected' : '' %>>Cancelled
-                            </option>
-                          </select>
-                        </form>
-                      </td>
-                      <td>
-                        <%= order.nextBilling ? new Date(order.nextBilling).toLocaleDateString() : 'N/A' %>
-                      </td>
-                      <td>
-                        <small>
-                          <%= new Date(order.createdAt).toLocaleDateString() %>
-                        </small>
-                      </td>
-                    </tr>
-                    <% }) %>
-                </tbody>
-              </table>
-              <% } else { %>
-                <p>No orders created yet.</p>
-                <% } %>
+                <% }) %>
+              </tbody>
+            </table>
           </div>
-        </div>
+        <% } else { %>
+          <div class="empty-state">
+            <p>📋 No orders created yet. Create your first order above.</p>
+          </div>
+        <% } %>
       </div>
     </div>
-  </div>
-</body>
+  </main>
 
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  </script>
+</body>
 </html>

@@ -1,90 +1,528 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en" data-theme="light">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Quantumbay Admin</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Variables */
+    :root {
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --border-color: #e5e7eb;
+      --accent-color: #2563eb;
+      --success-color: #059669;
+      --warning-color: #f59e0b;
+      --danger-color: #dc2626;
+      --radius: 6px;
+    }
 
+    [data-theme="dark"] {
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --bg-primary: #111827;
+      --bg-secondary: #1f2937;
+      --border-color: #374151;
+      --accent-color: #3b82f6;
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+    }
+
+    /* MODERN PREMIUM NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] .navbar {
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(55, 65, 81, 0.7);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    /* BRAND SECTION */
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-brand:hover {
+      transform: translateY(-1px);
+      color: var(--accent-color);
+    }
+
+    /* NAVIGATION MENU */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-secondary);
+      border-radius: 50px;
+      padding: 0.375rem;
+      box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+
+    [data-theme="dark"] .nav-menu {
+      background: rgba(31, 41, 55, 0.8);
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.875rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(59, 130, 246, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      color: white;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* USER SECTION */
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent-color);
+      border-color: var(--accent-color);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    }
+
+    .nav-user-info {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-user-info strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 50px;
+      color: #ef4444;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #ef4444;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0 1rem;
+        height: 60px;
+      }
+      
+      .nav-menu {
+        display: none;
+      }
+      
+      .nav-user-info {
+        display: none;
+      }
+      
+      .nav-brand {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      padding: 2.5rem 0;
+      min-height: calc(100vh - 100px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* DASHBOARD HEADER */
+    .dashboard-header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .dashboard-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .dashboard-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgb(0 0 0 / 0.15);
+    }
+
+    .stat-card:nth-child(1) {
+      --card-accent: var(--accent-color);
+    }
+
+    .stat-card:nth-child(2) {
+      --card-accent: var(--success-color);
+    }
+
+    .stat-card:nth-child(3) {
+      --card-accent: var(--warning-color);
+    }
+
+    .stat-card:nth-child(4) {
+      --card-accent: #8b5cf6;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card:nth-child(1) .stat-icon {
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent-color);
+    }
+
+    .stat-card:nth-child(2) .stat-icon {
+      background: rgba(5, 150, 105, 0.1);
+      color: var(--success-color);
+    }
+
+    .stat-card:nth-child(3) .stat-icon {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning-color);
+    }
+
+    .stat-card:nth-child(4) .stat-icon {
+      background: rgba(139, 92, 246, 0.1);
+      color: #8b5cf6;
+    }
+
+    .stat-value {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* QUICK ACTIONS */
+    .quick-actions {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+    }
+
+    .quick-actions-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-color);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+    }
+
+    .action-btn-icon {
+      font-size: 1.25rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .main-content {
+        padding: 1.5rem 0;
+      }
+
+      .dashboard-title {
+        font-size: 2rem;
+      }
+
+      .dashboard-subtitle {
+        font-size: 1rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .stat-card {
+        padding: 1.5rem;
+      }
+
+      .stat-value {
+        font-size: 2.5rem;
+      }
+
+      .quick-actions {
+        padding: 1.5rem;
+      }
+
+      .action-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
 <body>
-  <nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-      <span class="navbar-brand">Quantumbay Admin</span>
-      <div>
-        <span class="text-white">Welcome, <%= admin.username %></span>
-        <a href="/logout" class="btn btn-outline-light btn-sm ms-2">Logout</a>
+  <!-- MODERN PREMIUM NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/dashboard" class="nav-brand">Quantumbay</a>
+
+      <ul class="nav-menu">
+        <li><a href="/dashboard" class="nav-link active">Dashboard</a></li>
+        <li><a href="/services" class="nav-link">Services</a></li>
+        <li><a href="/customers" class="nav-link">Customers</a></li>
+        <li><a href="/orders" class="nav-link">Orders</a></li>
+        <% if (admin && admin.role === 'super_admin') { %>
+          <li><a href="/admins" class="nav-link">Admins</a></li>
+        <% } %>
+        <li><a href="/reports" class="nav-link">Reports</a></li>
+        <% if (admin && admin.role === 'super_admin') { %>
+          <li><a href="/settings" class="nav-link">Settings</a></li>
+        <% } %>
+      </ul>
+
+      <div class="nav-user">
+        <button id="theme-toggle" class="theme-toggle">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+          </svg>
+        </button>
+        <span class="nav-user-info">Hi, <strong><%= admin.username %></strong></span>
+        <a href="/logout" class="logout-btn">Logout</a>
       </div>
     </div>
   </nav>
 
-  <div class="container-fluid mt-4">
-    <div class="row">
-      <div class="col-md-2">
-        <div class="list-group">
-          <a href="/dashboard"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
-          <a href="/services"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'services' ? 'active' : '' %>">Services</a>
-          <a href="/customers"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'customers' ? 'active' : '' %>">Customers</a>
-          <a href="/orders"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'orders' ? 'active' : '' %>">Orders</a>
-          <a href="/admins"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'admins' ? 'active' : '' %>">Admin
-            Users</a>
-          <a href="/reports"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'reports' ? 'active' : '' %>">Reports</a>
-          <a href="/settings"
-            class="list-group-item <%= typeof active !== 'undefined' && active === 'settings' ? 'active' : '' %>">Settings</a>
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="container">
+      <!-- DASHBOARD HEADER -->
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Dashboard</h1>
+        <p class="dashboard-subtitle">Welcome back, <%= admin.username %>. Here's your system overview.</p>
+      </div>
+
+      <!-- STATS GRID -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"></div>
+          <div class="stat-value"><%= stats.totalServices || 0 %></div>
+          <div class="stat-label">Total Services</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"></div>
+          <div class="stat-value"><%= stats.totalCustomers || 0 %></div>
+          <div class="stat-label">Total Customers</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"></div>
+          <div class="stat-value"><%= stats.activeServices || 0 %></div>
+          <div class="stat-label">Active Services</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"></div>
+          <div class="stat-value">$<%= stats.revenue || 0 %></div>
+          <div class="stat-label">Monthly Revenue</div>
         </div>
       </div>
 
-      <div class="col-md-10">
-        <h2>Dashboard</h2>
-        <div class="row">
-          <div class="col-md-3">
-            <div class="card bg-primary text-white">
-              <div class="card-body">
-                <h5>Total Services</h5>
-                <h3>
-                  <%= stats.totalServices || 0 %>
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card bg-success text-white">
-              <div class="card-body">
-                <h5>Total Customers</h5>
-                <h3>
-                  <%= stats.totalCustomers || 0 %>
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card bg-info text-white">
-              <div class="card-body">
-                <h5>Active Services</h5>
-                <h3>
-                  <%= stats.activeServices || 0 %>
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card bg-warning text-white">
-              <div class="card-body">
-                <h5>Revenue</h5>
-                <h3>$<%= stats.revenue || 0 %>
-                </h3>
-              </div>
-            </div>
-          </div>
+      <!-- QUICK ACTIONS -->
+      <div class="quick-actions">
+        <h2 class="quick-actions-title">Quick Actions</h2>
+        <div class="action-buttons">
+          <a href="/services" class="action-btn">
+            <span class="action-btn-icon"></span>
+            Add Service
+          </a>
+          <a href="/customers" class="action-btn">
+            <span class="action-btn-icon"></span>
+            Add Customer
+          </a>
+          <a href="/orders" class="action-btn">
+            <span class="action-btn-icon"></span>
+            Create Order
+          </a>
+          <a href="/reports" class="action-btn">
+            <span class="action-btn-icon"></span>
+            View Reports
+          </a>
         </div>
       </div>
     </div>
-  </div>
-</body>
+  </main>
 
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  </script>
+</body>
 </html>
