@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const session = require('express-session');
 const methodOverride = require('method-override');
+const { errorHandler, notFound } = require('./middleware/error');
 require('dotenv').config();
 
 const app = express();
@@ -35,6 +36,10 @@ app.use('/orders', require('./routes/orders'));
 app.use('/admins', require('./routes/admins'));
 app.use('/reports', require('./routes/reports'));
 app.use('/settings', require('./routes/settings'));  // NEW
+
+// Error handling middleware
+app.use(notFound);
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {

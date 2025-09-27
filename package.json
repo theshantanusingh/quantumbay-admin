@@ -1,14 +1,29 @@
 {
   "name": "quantumbay-admin",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A comprehensive admin panel for Quantumbay, a web hosting and cloud services provider. Features role-based access control, secure authentication with JWT, premium UI with light/dark themes, and full CRUD operations for services, customers, orders, and admin management.",
+  "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js" 
+    "dev": "nodemon app.js",
+    "setup": "node -e \"require('./routes/admin').setup()\"",
+    "reset-admin": "node reset-admin.js",
+    "debug-login": "node debug-login.js",
+    "seed": "node sample-data.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "admin-panel",
+    "web-hosting",
+    "cloud-services",
+    "role-based-access",
+    "jwt-authentication",
+    "mongodb",
+    "express",
+    "ejs",
+    "premium-ui"
+  ],
+  "author": "Quantumbay Team",
   "license": "ISC",
   "packageManager": "pnpm@10.15.0",
   "dependencies": {
