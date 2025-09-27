@@ -22,11 +22,26 @@ const orderSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['pending', 'active', 'suspended', 'cancelled'],
+    enum: ['pending', 'active', 'suspended', 'cancelled', 'completed'],
+    default: 'pending'
+  },
+  paymentMethod: {
+    type: String,
+    enum: ['credit_card', 'paypal', 'bank_transfer', 'crypto'],
+    default: 'credit_card'
+  },
+  paymentStatus: {
+    type: String,
+    enum: ['pending', 'paid', 'failed', 'refunded'],
     default: 'pending'
   },
   nextBilling: Date,
-  notes: String
+  lastPaymentDate: Date,
+  notes: String,
+  discount: {
+    type: Number,
+    default: 0
+  }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Order', orderSchema);
