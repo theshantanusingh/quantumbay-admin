@@ -6,25 +6,32 @@ require('dotenv').config();
 
 const app = express();
 
+// MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB Connected'))
   .catch(err => console.log(err));
 
+// Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride('_method'));
 app.use(express.static('public'));
 
+// Session
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false
 }));
 
+// EJS Setup
 app.set('view engine', 'ejs');
 
+// Routes
 app.use('/', require('./routes/admin'));
 app.use('/services', require('./routes/services'));
+app.use('/customers', require('./routes/customers'));  // NEW
+app.use('/orders', require('./routes/orders'));        // NEW
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
